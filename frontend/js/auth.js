@@ -181,3 +181,121 @@ function logout() {
     updateCartCount();
     showNotification('Logged out successfully');
 }
+
+function showLoginModal() {
+    console.log('Showing login modal'); // Debug
+    authModal.style.display = 'block';
+    document.getElementById('authForms').innerHTML = `
+        <div class="auth-form active" id="loginForm">
+            <h2 style="text-align: center; margin-bottom: 2rem; color: #333;">Login</h2>
+            <form id="loginFormElement" style="width: 100%;">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" required style="width: 100%; padding: 10px;">
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" required style="width: 100%; padding: 10px;">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+                    Login
+                </button>
+                <p style="text-align: center; margin-top: 1rem; color: #666;">
+                    Don't have an account? 
+                    <a href="#" onclick="showRegisterForm()" style="color: #4A6CF7; text-decoration: none;">
+                        Register here
+                    </a>
+                </p>
+            </form>
+        </div>
+    `;
+    
+    // Add form submit handler
+    setTimeout(() => {
+        const form = document.getElementById('loginFormElement');
+        if (form) {
+            form.onsubmit = handleLogin;
+        }
+    }, 100);
+}
+
+function showRegisterForm() {
+    console.log('Showing register form'); // Debug
+    document.getElementById('authForms').innerHTML = `
+        <div class="auth-form active" id="registerForm">
+            <h2 style="text-align: center; margin-bottom: 2rem; color: #333;">Register</h2>
+            <form id="registerFormElement" style="width: 100%;">
+                <div class="form-group">
+                    <label for="registerName">Full Name</label>
+                    <input type="text" id="registerName" required style="width: 100%; padding: 10px;">
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Email</label>
+                    <input type="email" id="registerEmail" required style="width: 100%; padding: 10px;">
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Password (min 6 characters)</label>
+                    <input type="password" id="registerPassword" required minlength="6" style="width: 100%; padding: 10px;">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+                    Create Account
+                </button>
+                <p style="text-align: center; margin-top: 1rem; color: #666;">
+                    Already have an account? 
+                    <a href="#" onclick="showLoginModal()" style="color: #4A6CF7; text-decoration: none;">
+                        Login here
+                    </a>
+                </p>
+            </form>
+        </div>
+    `;
+    
+    // Add form submit handler
+    setTimeout(() => {
+        const form = document.getElementById('registerFormElement');
+        if (form) {
+            form.onsubmit = handleRegister;
+        }
+    }, 100);
+}
+
+// Fix the event listeners
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('DOM loaded, setting up auth buttons');
+    
+    // Wait a bit for elements to be available
+    setTimeout(() => {
+        const loginBtn = document.getElementById('loginBtn');
+        const registerBtn = document.getElementById('registerBtn');
+        
+        if (loginBtn) {
+            console.log('Found login button');
+            loginBtn.onclick = showLoginModal;
+        }
+        
+        if (registerBtn) {
+            console.log('Found register button');
+            registerBtn.onclick = function() {
+                authModal.style.display = 'block';
+                showRegisterForm();
+            };
+        }
+        
+        // Close button
+        const closeBtn = document.querySelector('.close');
+        if (closeBtn) {
+            closeBtn.onclick = function() {
+                authModal.style.display = 'none';
+            };
+        }
+        
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target == authModal) {
+                authModal.style.display = 'none';
+            }
+        };
+        
+        updateAuthButtons();
+    }, 500);
+});

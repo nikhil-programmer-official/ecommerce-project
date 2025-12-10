@@ -87,6 +87,69 @@ async function addToCart(productId) {
     }
 }
 
+async function addToCart(productId, quantity = 1) {
+    console.log('Adding to cart:', productId); // Debug log
+    
+    try {
+        const response = await fetch(`${API_BASE_URL}/products/${productId}`);
+        const product = await response.json();
+        
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        const existingItem = cart.find(item => item.productId === productId);
+        
+        if (existingItem) {
+            existingItem.quantity += quantity;
+        } else {
+            cart.push({
+                productId,
+                name: product.name,
+                price: product.price,
+                image: product.image,
+                quantity: quantity
+            });
+        }
+        
+        localStorage.setItem('cart', JSON.stringify(cart));
+        updateCartCount();
+        showNotification('✅ Product added to cart!');
+    } catch (error) {
+        console.error('Error adding to cart:', error);
+        showNotification('❌ Failed to add to cart');
+    }
+}
+
+function showNotification(message) {
+    // Remove any existing notification
+    const existing = document.querySelector('.notification');
+    if (existing) existing.remove();
+    
+    const notification = document.createElement('div');
+    notification.className = 'notification';
+    notification.innerHTML = message;
+    notification.style.cssText = `
+        position: fixed;
+        top: 100px;
+        right: 20px;
+        background: #4CAF50;
+        color: white;
+        padding: 1rem 1.5rem;
+        border-radius: 8px;
+        z-index: 10000;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        animation: slideIn 0.3s ease;
+    `;
+    
+    document.body.appendChild(notification);
+    
+    setTimeout(() => {
+        notification.style.animation = 'slideOut 0.3s ease';
+        setTimeout(() => notification.remove(), 300);
+    }, 3000);
+}
+
+
+
+
 function showNotification(message) {
     const notification = document.createElement('div');
     notification.className = 'notification';

@@ -22,13 +22,20 @@ function displayProducts(products) {
                 <p class="product-category">${product.category}</p>
                 <p class="product-description">${product.description.substring(0, 80)}...</p>
                 <div class="product-price">$${product.price.toFixed(2)}</div>
-                <button onclick="addToCart('${product._id}', event)" class="btn btn-primary">
+                <button onclick="addToCartClick('${product._id}', event)" class="btn btn-primary">
                     Add to Cart
                 </button>
             </div>
         </div>
     `).join('');
 }
+
+function addToCartClick(productId, event) {
+    if (event) event.stopPropagation();
+    addToCart(productId);
+}
+
+
 
 function viewProductDetails(productId) {
     window.location.href = `product-details.html?id=${productId}`;
